@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MapPin, Clock, Calendar, Sparkles } from 'lucide-react'
 import './index.css'
@@ -6,49 +6,49 @@ import './index.css'
 // ─── Wedding Config ────────────────────────────────────────────────────
 const config = {
   couple: {
-    first: 'Denuwan',
-    second: 'Subodha',
-    display: 'Denuwan & Subodha',
-    displayUpper: 'DENUWAN & SUBODHA',
-    monogram: 'D&S',
+    first: 'Supuni',
+    second: 'Buddhika',
+    display: 'Supuni & Buddhika',
+    displayUpper: 'SUPUNI & BUDDHIKA',
+    monogram: 'S&B',
   },
   hero: {
-    saveTheDateMonth: 'SEPTEMBER 05, 2026',
-    dateLabel: '05 SEPTEMBER 2026',
-    locationLabel: 'Colombo, Sri Lanka',
+    saveTheDateMonth: 'MAY 14, 2026',
+    dateLabel: '14 MAY 2026',
+    locationLabel: 'Gampola, Sri Lanka',
   },
   details: {
-    dayMonthLabel: 'SATURDAY, 05 SEPTEMBER',
+    dayMonthLabel: 'THURSDAY, 14 MAY',
     yearLabel: '2026',
-    startTimeLabel: '10:30 AM',
-    endTimeLabel: '04:30 PM',
-    poruwaTimeLabel: '10:12 AM',
-    countdownTarget: 'September 05, 2026 10:12:00',
+    startTimeLabel: '09:30 AM',
+    endTimeLabel: '04:00 PM',
+    poruwaTimeLabel: '10.00 AM',
+    countdownTarget: 'May 14, 2026 09:30:00',
   },
   bride: {
-    name: 'Subodha',
-    parentsLine1: 'Mr. R. M. Sunil Jayawardena',
-    parentsLine2: 'Mrs. H. D. Nayana Jayawardena',
+    name: 'Supuni',
+    parentsLine1: 'Mr. and Mrs. Ekanayake',
+    parentsLine2: '',
   },
   groom: {
-    name: 'Denuwan',
-    parentsLine1: 'Mr. A. P. Dinesh Perera',
-    parentsLine2: 'Mrs. S. R. Malithi Perera',
+    name: 'Buddhika',
+    parentsLine1: 'Mr. and Mrs. Jayasinghe',
+    parentsLine2: '',
   },
   venue: {
-    name: 'Lotus Grand Ballroom',
-    addressLine1: 'Colombo 03,',
+    name: 'The Marigold Hotel',
+    addressLine1: 'Gampola,',
     addressLine2: 'Sri Lanka.',
-    blurb: "We can't wait to celebrate together in an evening filled with love, music, and unforgettable memories.",
-    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Lotus%20Grand%20Ballroom%2C%20Colombo%2003%2C%20Sri%20Lanka',
-    mapEmbedUrl: 'https://maps.google.com/maps?q=Lotus%20Grand%20Ballroom,%20Colombo%2003,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed',
+    blurb: "We can't wait to celebrate together in a day filled with love, joy, and unforgettable memories.",
+    directionsUrl: 'https://www.google.com/maps/place/marigold+gampola/data=!4m2!3m1!1s0x3ae371c1f1a8eef1:0xbc0ede1e099e355d?sa=X&ved=1t:242&ictx=111',
+    mapEmbedUrl: 'https://maps.google.com/maps?q=marigold+gampola&t=&z=15&ie=UTF8&iwloc=&output=embed',
   },
-  rsvpByLabel: 'the end of August',
+  rsvpByLabel: 'the end of April',
   footer: {
     year: '2026',
-    contactName: 'Subodha',
-    contactPhoneHref: '0771234567',
-    contactPhoneLabel: '077 123 4567',
+    contactName: 'Ekanayake',
+    contactPhoneHref: '0774752437',
+    contactPhoneLabel: '077 475 2437',
   },
 }
 
@@ -160,8 +160,6 @@ function NavDots() {
 
 // ─── Envelope / Landing Screen ────────────────────────────────────────
 function EnvelopeScreen({ onOpen }) {
-  const [hovered, setHovered] = useState(false)
-
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -175,17 +173,7 @@ function EnvelopeScreen({ onOpen }) {
         animate={{ opacity: 1, y: 0 }}
         className="text-center mb-10"
       >
-        <span
-          className="inline-block px-5 py-2 rounded-full border font-bold mb-6"
-          style={{
-            background: '#fdf7fb',
-            borderColor: '#f1d6e8',
-            fontSize: '10px',
-            textTransform: 'uppercase',
-            letterSpacing: '0.5em',
-            color: '#9f4c80',
-          }}
-        >
+        <span className="inline-block px-5 py-2 rounded-full bg-[#fdf7fb] border border-[#f1d6e8] text-[10px] uppercase tracking-[0.5em] text-[#9f4c80] font-bold mb-6">
           Save the Date
         </span>
         <h1 className="font-cinzel text-stone-800 mb-4 tracking-tight" style={{ fontSize: 'clamp(1.8rem, 5vw, 3rem)' }}>
@@ -201,148 +189,178 @@ function EnvelopeScreen({ onOpen }) {
         className="relative w-full flex items-center justify-center group cursor-pointer perspective-1000"
         style={{ maxWidth: '430px', aspectRatio: '1/1.42' }}
         onClick={onOpen}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
       >
-        {/* Glow */}
-        <div
-          className="absolute blur-3xl"
-          style={{
-            inset: '-2rem',
-            background: 'radial-gradient(circle, rgba(243,167,205,0.35) 0%, rgba(241,214,232,0.2) 45%, transparent 75%)',
-            opacity: 0.9,
-          }}
+        {/* Ambient glow */}
+        <div className="absolute -inset-8 blur-3xl opacity-90 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(243,167,205,0.35) 0%, rgba(241,214,232,0.2) 45%, transparent 75%)' }}
         />
 
-        {/* Card base */}
-        <div
-          className="absolute inset-0 rounded-[1.4rem] overflow-hidden"
+        {/* Card base — cream parchment */}
+        <div className="absolute inset-0 rounded-[1.4rem] overflow-hidden border border-[#f1d6e8]/80"
           style={{
             background: 'linear-gradient(to bottom, #fffefb, #fff9f2, #fff6ee)',
             boxShadow: '0 28px 80px -20px rgba(82,38,66,0.35)',
-            border: '1px solid rgba(241,214,232,0.8)',
           }}
         />
-        <div className="absolute inset-[10px] rounded-[1.05rem] pointer-events-none" style={{ border: '1px solid rgba(232,189,217,0.45)' }} />
-        <div className="absolute inset-0 paper-grain-strong" style={{ opacity: 0.07 }} />
+        {/* Inner border inset */}
+        <div className="absolute inset-[10px] rounded-[1.05rem] border border-[#e8bdd9]/45 pointer-events-none" />
+        {/* Paper grain */}
+        <div className="absolute inset-0 paper-grain-strong opacity-[0.07] pointer-events-none" />
 
-        {/* Shimmer */}
-        <div
-          className="absolute top-0 bottom-0 w-24 blur-lg z-20 pointer-events-none shimmer-anim"
-          style={{ background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.5), transparent)' }}
+        {/* Shimmer sweep */}
+        <motion.div
+          initial={{ opacity: 0.15, x: -140 }}
+          animate={{ opacity: [0.08, 0.2, 0.08], x: [-160, 260, -160] }}
+          transition={{ duration: 6.8, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/50 to-transparent blur-lg z-20 pointer-events-none"
         />
 
         {/* Envelope top flap */}
-        <div
-          className="absolute clip-path-envelope z-10"
-          style={{
-            top: '-1px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: '88%',
-            height: '44%',
-            background: 'linear-gradient(to bottom, rgba(248,234,243,0.9), rgba(253,247,251,0.6))',
-          }}
+        <div className="absolute clip-path-envelope z-10"
+          style={{ top: '-1px', left: '50%', transform: 'translateX(-50%)', width: '88%', height: '44%',
+            background: 'linear-gradient(to bottom, rgba(248,234,243,0.9), rgba(253,247,251,0.6))' }}
         />
-        <div
-          className="absolute clip-path-envelope z-10"
-          style={{
-            top: '3px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: '84%',
-            height: '39%',
-            border: '1px solid rgba(232,189,217,0.45)',
-            opacity: 0.6,
-          }}
+        <div className="absolute clip-path-envelope z-10 opacity-60"
+          style={{ top: '3px', left: '50%', transform: 'translateX(-50%)', width: '84%', height: '39%',
+            border: '1px solid rgba(232,189,217,0.45)' }}
         />
 
-        {/* Left dark panel */}
+        {/* ── LEFT dark panel ── */}
         <motion.div
-          className="absolute inset-y-0 left-0 w-1/2 z-30 flex items-center justify-end pr-4 overflow-hidden rounded-l-[1.2rem]"
+          className="absolute inset-y-0 left-0 w-1/2 z-30 overflow-hidden rounded-l-[1.2rem] flex items-center justify-end pr-4"
           style={{
-            background: 'linear-gradient(135deg, #3b2a36, #4f3652, #2a1d2d)',
+            background: 'linear-gradient(to bottom right, #3b2a36, #4f3652, #2a1d2d)',
             boxShadow: '8px 0 28px rgba(29,13,27,0.45)',
             transformOrigin: 'left',
           }}
           whileHover={{ rotateY: -14 }}
           transition={{ type: 'spring', stiffness: 110, damping: 16 }}
         >
-          <div className="absolute inset-0 paper-grain" style={{ opacity: 0.2 }} />
-          <div
-            className="absolute top-1/2 -translate-y-1/2 h-3/4 w-px"
-            style={{ left: '1rem', background: 'linear-gradient(to bottom, transparent, rgba(232,189,217,0.2), transparent)' }}
+          <div className="absolute inset-0 paper-grain opacity-20" />
+          {/* Right edge glow line */}
+          <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#f1d6e8] via-[#dd9ec8] to-[#f1d6e8]" />
+          {/* Corner vignette */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/10 pointer-events-none" />
+          {/* Mandala top-left */}
+          <Img src={MANDALA} alt=""
+            className="absolute -top-20 -left-20 md:-top-28 md:-left-28 w-56 md:w-72 h-56 md:h-72 opacity-55 mix-blend-screen pointer-events-none"
           />
-          <div className="text-right relative z-10 pr-2">
-            {['You are', 'Cordially', 'Invited'].map((line) => (
-              <p key={line} className="font-cinzel" style={{ color: 'rgba(232,189,217,0.6)', fontSize: '9px', letterSpacing: '0.3em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                {line}
-              </p>
-            ))}
+          {/* Mandala bottom-left (rotated -90°) */}
+          <Img src={MANDALA} alt=""
+            className="absolute -bottom-20 -left-20 md:-bottom-28 md:-left-28 w-56 md:w-72 h-56 md:h-72 opacity-50 mix-blend-screen -rotate-90 pointer-events-none"
+          />
+          {/* Couple name — rotated as side label */}
+          <div className="text-[#f8eaf3]/35 rotate-90 whitespace-nowrap text-xs tracking-[0.55em] uppercase font-bold relative z-10 select-none">
+            {config.couple.displayUpper}
           </div>
         </motion.div>
 
-        {/* Right panel with seal */}
-        <div
-          className="absolute inset-y-0 right-0 w-1/2 z-30 flex items-center justify-center pl-4 rounded-r-[1.2rem] overflow-hidden"
+        {/* ── RIGHT dark panel ── */}
+        <motion.div
+          className="absolute inset-y-0 right-0 w-1/2 z-30 overflow-hidden rounded-r-[1.2rem] flex items-center justify-start pl-4"
+          style={{
+            background: 'linear-gradient(to bottom left, #3b2a36, #4f3652, #2a1d2d)',
+            boxShadow: '-8px 0 28px rgba(29,13,27,0.45)',
+            transformOrigin: 'right',
+          }}
+          whileHover={{ rotateY: 14 }}
+          transition={{ type: 'spring', stiffness: 110, damping: 16 }}
         >
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, #fdfaf5, #f8eaf3)' }} />
-          <div className="absolute inset-0 paper-grain" style={{ opacity: 0.06 }} />
-          <div className="relative z-10 flex flex-col items-center justify-center gap-3">
-            {/* Seal circle */}
-            <div
-              className="rounded-full flex items-center justify-center relative"
-              style={{ width: 'clamp(5rem, 12vw, 7rem)', height: 'clamp(5rem, 12vw, 7rem)', border: '2px solid rgba(221,158,200,0.6)' }}
-            >
-              <div className="absolute inset-2 rounded-full" style={{ border: '1px solid rgba(243,167,205,0.3)' }} />
-              <div className="text-center relative z-10">
-                <p className="font-cinzel font-bold text-stone-800 leading-none" style={{ fontSize: 'clamp(1rem, 3vw, 1.7rem)' }}>
-                  {config.couple.monogram}
-                </p>
-                <div className="bg-stone-400 mx-auto my-1.5" style={{ height: '1px', width: '3rem' }} />
-                <p className="font-bold text-stone-600" style={{ fontSize: '8px', textTransform: 'uppercase', letterSpacing: '0.35em' }}>
-                  Open
-                </p>
-              </div>
-            </div>
-            {/* Spinning mandala overlay */}
-            <div className="absolute inset-6 flex items-center justify-center" style={{ opacity: 0.4 }}>
-              <Img
-                src={MANDALA}
-                alt=""
-                className={`w-full h-auto mix-blend-multiply ${hovered ? '' : 'animate-spin-slow'}`}
-              />
-            </div>
-          </div>
+          <div className="absolute inset-0 paper-grain opacity-20" />
+          {/* Left edge glow line */}
+          <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#f1d6e8] via-[#dd9ec8] to-[#f1d6e8]" />
+          {/* Corner vignette */}
+          <div className="absolute inset-0 bg-gradient-to-tl from-black/25 via-transparent to-white/10 pointer-events-none" />
+          {/* Mandala top-right (rotated 90°) */}
+          <Img src={MANDALA} alt=""
+            className="absolute -top-20 -right-20 md:-top-28 md:-right-28 w-56 md:w-72 h-56 md:h-72 opacity-55 mix-blend-screen rotate-90 pointer-events-none"
+          />
+          {/* Mandala bottom-right (rotated 180°) */}
+          <Img src={MANDALA} alt=""
+            className="absolute -bottom-20 -right-20 md:-bottom-28 md:-right-28 w-56 md:w-72 h-56 md:h-72 opacity-50 mix-blend-screen rotate-180 pointer-events-none"
+          />
+        </motion.div>
+
+        {/* ── Spinning mandala behind seal ── */}
+        <div className="absolute inset-10 opacity-[0.45] flex items-center justify-center z-10 pointer-events-none">
+          <Img src={MANDALA} alt="" className="w-full h-auto mix-blend-multiply animate-spin-slow" />
         </div>
 
-        {/* Bottom label */}
-        <div
-          className="absolute z-40 font-bold whitespace-nowrap"
+        {/* ── Centre SEAL circle ── */}
+        <motion.div
+          whileHover={{ scale: 1.1, rotate: -6 }}
+          whileTap={{ scale: 0.9 }}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-40 w-28 h-28 rounded-full flex items-center justify-center"
           style={{
-            bottom: '1rem',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            fontSize: '8px',
-            textTransform: 'uppercase',
-            letterSpacing: '0.3em',
-            color: '#a8a29e',
-            background: 'rgba(255,255,255,0.8)',
-            padding: '6px 16px',
-            borderRadius: '9999px',
-            backdropFilter: 'blur(4px)',
-            border: '1px solid rgba(241,214,232,0.5)',
+            background: 'linear-gradient(to bottom right, #f1d6e8, #fff5fb, #e8bdd9)',
+            boxShadow: '0 20px 45px -10px rgba(131,63,105,0.65)',
+            border: '5px solid #432f3f',
           }}
         >
-          Tap to Open
+          <div className="absolute inset-1.5 rounded-full border border-[#dd9ec8]/50" />
+          <div className="absolute inset-3 rounded-full border border-[#f3a7cd]/30" />
+          <div className="text-center relative z-10">
+            <p className="font-cinzel text-[1.7rem] font-bold text-stone-800 leading-none">
+              {config.couple.monogram}
+            </p>
+            <div className="h-px w-12 bg-stone-400 mx-auto my-1.5" />
+            <p className="text-[8px] uppercase tracking-[0.35em] font-bold text-stone-600">Open</p>
+          </div>
+        </motion.div>
+
+        {/* ── "Tap Seal To Open" label ── */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-40 text-[8px] uppercase tracking-[0.45em] text-[#9f4c80]/80 font-bold bg-white/70 backdrop-blur-md px-4 py-2 rounded-full border border-[#f1d6e8]/80 shadow-sm whitespace-nowrap">
+          Tap Seal To Open
         </div>
       </div>
+
+      {/* Tap to Reveal */}
+      <p className="mt-8 text-[11px] uppercase tracking-[0.6em] text-stone-400 font-bold animate-pulse">
+        Tap to Reveal
+      </p>
     </motion.div>
   )
 }
 
 // ─── Main Invitation ──────────────────────────────────────────────────
 function Invitation({ onClose }) {
+  const [wishName, setWishName] = useState('')
+  const [wishMessage, setWishMessage] = useState('')
+  const [wishPopupOpen, setWishPopupOpen] = useState(false)
+  const [wishLoading, setWishLoading] = useState(false)
+  const [rsvpName, setRsvpName] = useState('')
+  const [rsvpGuests, setRsvpGuests] = useState('1')
+  const [rsvpDiet, setRsvpDiet] = useState('')
+  const [rsvpPopupOpen, setRsvpPopupOpen] = useState(false)
+  const [rsvpLoading, setRsvpLoading] = useState(false)
+  const wishTimerRef = useRef(null)
+  const rsvpTimerRef = useRef(null)
+
+  useEffect(() => () => {
+    if (wishTimerRef.current) clearTimeout(wishTimerRef.current)
+    if (rsvpTimerRef.current) clearTimeout(rsvpTimerRef.current)
+  }, [])
+
+  const handleWishSubmit = (event) => {
+    event.preventDefault()
+    if (wishTimerRef.current) clearTimeout(wishTimerRef.current)
+    setWishLoading(true)
+    wishTimerRef.current = setTimeout(() => {
+      setWishLoading(false)
+      setWishPopupOpen(true)
+    }, 1000)
+  }
+
+  const handleRsvpSubmit = (event) => {
+    event.preventDefault()
+    if (rsvpTimerRef.current) clearTimeout(rsvpTimerRef.current)
+    setRsvpLoading(true)
+    rsvpTimerRef.current = setTimeout(() => {
+      setRsvpLoading(false)
+      setRsvpPopupOpen(true)
+    }, 1000)
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -572,7 +590,7 @@ function Invitation({ onClose }) {
                     Beloved daughter of
                   </p>
                   <p className="font-cinzel text-stone-600 tracking-wide leading-relaxed" style={{ fontSize: 'clamp(0.75rem, 1.5vw, 0.875rem)' }}>
-                    {config.bride.parentsLine1}<br />& {config.bride.parentsLine2}
+                    {config.bride.parentsLine1}{config.bride.parentsLine2 && <><br />& {config.bride.parentsLine2}</>}
                   </p>
                 </div>
                 <h3
@@ -629,7 +647,7 @@ function Invitation({ onClose }) {
                     Beloved son of
                   </p>
                   <p className="font-cinzel text-stone-600 tracking-wide leading-relaxed" style={{ fontSize: 'clamp(0.75rem, 1.5vw, 0.875rem)' }}>
-                    {config.groom.parentsLine1}<br />& {config.groom.parentsLine2}
+                    {config.groom.parentsLine1}{config.groom.parentsLine2 && <><br />& {config.groom.parentsLine2}</>}
                   </p>
                 </div>
                 <h3
@@ -852,7 +870,7 @@ function Invitation({ onClose }) {
               }}
             >
               <div className="absolute inset-0 rounded-[inherit] pointer-events-none z-10" style={{ border: '1px solid #f1d6e8' }} />
-              <div className="absolute inset-0 w-full h-full group-hover:scale-[1.15] transition-transform duration-[2s]" style={{ transform: 'scale(1.2)' }}>
+              <div className="absolute inset-0 w-full h-full group-hover:scale-[1.08] transition-transform duration-[2s]">
                 <iframe
                   src={config.venue.mapEmbedUrl}
                   width="100%"
@@ -908,7 +926,7 @@ function Invitation({ onClose }) {
               <span style={{ color: '#e8bdd9', fontWeight: 500 }}>{config.rsvpByLabel}</span>.
             </p>
 
-            <form className="w-full space-y-10 text-left" onSubmit={(e) => e.preventDefault()}>
+            <form className="w-full space-y-10 text-left" onSubmit={handleRsvpSubmit}>
               <div className="space-y-3">
                 <label className="font-bold ml-2" style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.3em', color: '#e8bdd9', display: 'block' }}>
                   Full Name
@@ -916,6 +934,8 @@ function Invitation({ onClose }) {
                 <input
                   type="text"
                   placeholder="John & Jane Doe"
+                  value={rsvpName}
+                  onChange={(e) => setRsvpName(e.target.value)}
                   className="w-full bg-transparent px-2 py-3 text-white focus:outline-none transition-colors font-cinzel tracking-wide"
                   style={{ borderBottom: '1px solid rgba(255,255,255,0.2)', fontSize: 'clamp(1rem, 2.5vw, 1.25rem)' }}
                   onFocus={(e) => (e.target.style.borderBottomColor = '#e8bdd9')}
@@ -929,7 +949,8 @@ function Invitation({ onClose }) {
                 </label>
                 <div className="relative">
                   <select
-                    defaultValue="1"
+                    value={rsvpGuests}
+                    onChange={(e) => setRsvpGuests(e.target.value)}
                     className="w-full bg-transparent px-2 py-3 text-white focus:outline-none transition-colors font-cinzel tracking-wide appearance-none cursor-pointer"
                     style={{ borderBottom: '1px solid rgba(255,255,255,0.2)', fontSize: 'clamp(1rem, 2.5vw, 1.25rem)' }}
                   >
@@ -954,6 +975,8 @@ function Invitation({ onClose }) {
                 <input
                   type="text"
                   placeholder="Allergies, Vegan, etc."
+                  value={rsvpDiet}
+                  onChange={(e) => setRsvpDiet(e.target.value)}
                   className="w-full bg-transparent px-2 py-3 text-white focus:outline-none transition-colors font-cinzel tracking-wide"
                   style={{ borderBottom: '1px solid rgba(255,255,255,0.2)', fontSize: 'clamp(1rem, 2.5vw, 1.25rem)' }}
                   onFocus={(e) => (e.target.style.borderBottomColor = '#e8bdd9')}
@@ -961,24 +984,81 @@ function Invitation({ onClose }) {
                 />
               </div>
 
-              <div style={{ paddingTop: '2.5rem' }}>
-                <button
-                  className="w-full text-stone-900 rounded-full font-bold uppercase inline-flex justify-center items-center gap-4 transition-all duration-300 group"
-                  style={{
-                    background: '#f1d6e8',
-                    padding: '1.25rem',
-                    letterSpacing: '0.3em',
+                <div style={{ paddingTop: '2.5rem' }}>
+                  <button
+                    type="submit"
+                    className="w-full text-stone-900 rounded-full font-bold uppercase inline-flex justify-center items-center gap-4 transition-all duration-300 group"
+                    disabled={rsvpLoading}
+                    style={{
+                      background: '#f1d6e8',
+                      padding: '1.25rem',
+                      letterSpacing: '0.3em',
                     fontSize: 'clamp(10px, 1.5vw, 14px)',
                   }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.boxShadow = '0 0 30px rgba(255,255,255,0.2)' }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = '#f1d6e8'; e.currentTarget.style.boxShadow = 'none' }}
-                >
-                  <span className="w-1.5 h-1.5 bg-stone-900 rotate-45 group-hover:scale-150 transition-transform" />
-                  Send RSVP
-                  <span className="w-1.5 h-1.5 bg-stone-900 rotate-45 group-hover:scale-150 transition-transform" />
-                </button>
-              </div>
+                  >
+                    <span className="w-1.5 h-1.5 bg-stone-900 rotate-45 group-hover:scale-150 transition-transform" />
+                    {rsvpLoading ? 'Sending...' : 'Send RSVP'}
+                    <span className="w-1.5 h-1.5 bg-stone-900 rotate-45 group-hover:scale-150 transition-transform" />
+                    {rsvpLoading && (
+                      <span className="ml-1 w-3 h-3 border-2 border-stone-900/70 border-t-transparent rounded-full animate-spin" />
+                    )}
+                  </button>
+                </div>
             </form>
+
+            <AnimatePresence>
+              {rsvpPopupOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 backdrop-blur-sm px-4"
+                  onClick={() => setRsvpPopupOpen(false)}
+                >
+                  <motion.div
+                    initial={{ scale: 0.95, opacity: 0, y: 10 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    exit={{ scale: 0.98, opacity: 0, y: 6 }}
+                    transition={{ type: 'spring', stiffness: 140, damping: 16 }}
+                    className="bg-[#2c2a26] text-center w-full max-w-md rounded-[2rem] border border-[#e8bdd9]/30 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.6)] relative"
+                    style={{ padding: '2.5rem 2rem' }}
+                    onClick={(e) => e.stopPropagation()}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-live="polite"
+                  >
+                    <div className="w-12 h-12 mx-auto rounded-full bg-[#3a362f] flex items-center justify-center mb-4 border border-[#e8bdd9]/30">
+                      <span className="block w-2 h-2 bg-[#e8bdd9] rotate-45" />
+                    </div>
+                    <h3 className="font-playball text-white mb-3" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
+                      {rsvpGuests === '0' ? 'We Understand' : 'Thank You'}
+                    </h3>
+                    <p className="text-stone-300 mb-6 leading-relaxed font-light" style={{ fontSize: 'clamp(0.9rem, 2vw, 1.05rem)' }}>
+                      {rsvpGuests === '0'
+                        ? `${rsvpName.trim() ? `${rsvpName.trim()}, we` : 'We'} received your response. You will be missed.`
+                        : `${rsvpName.trim() ? `Thank you, ${rsvpName.trim()}!` : 'Thank you!'} Your RSVP has been received.`}
+                    </p>
+                    <button
+                      type="button"
+                      className="text-stone-900 rounded-full font-bold uppercase inline-flex items-center gap-3 transition-all duration-300"
+                      style={{
+                        background: '#f1d6e8',
+                        padding: '0.9rem 2.5rem',
+                        letterSpacing: '0.25em',
+                        fontSize: '10px',
+                      }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.boxShadow = '0 0 30px rgba(255,255,255,0.2)' }}
+                      onMouseLeave={(e) => { e.currentTarget.style.background = '#f1d6e8'; e.currentTarget.style.boxShadow = 'none' }}
+                      onClick={() => setRsvpPopupOpen(false)}
+                    >
+                      Close
+                    </button>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         </div>
       </section>
@@ -1026,7 +1106,7 @@ function Invitation({ onClose }) {
                   borderRadius: '0 3.5rem 0 3.5rem',
                 }}
               />
-              <form className="space-y-8 text-left relative z-10" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-8 text-left relative z-10" onSubmit={handleWishSubmit}>
                 <div className="space-y-3">
                   <label className="font-bold text-stone-400 ml-2" style={{ fontSize: '8px', textTransform: 'uppercase', letterSpacing: '0.4em', display: 'block' }}>
                     Your Name
@@ -1034,6 +1114,8 @@ function Invitation({ onClose }) {
                   <input
                     type="text"
                     placeholder="John Doe"
+                    value={wishName}
+                    onChange={(e) => { setWishName(e.target.value) }}
                     className="w-full bg-stone-50/50 px-4 py-4 text-[#6c3557] placeholder:text-stone-300 focus:outline-none focus:bg-white transition-all font-cinzel tracking-wide rounded-t-lg"
                     style={{ borderBottom: '1px solid #f1d6e8', fontSize: 'clamp(1rem, 2vw, 1.125rem)' }}
                     onFocus={(e) => (e.target.style.borderBottomColor = '#dd9ec8')}
@@ -1047,6 +1129,8 @@ function Invitation({ onClose }) {
                   <textarea
                     rows={4}
                     placeholder="Wishing you a lifetime of happiness..."
+                    value={wishMessage}
+                    onChange={(e) => { setWishMessage(e.target.value) }}
                     className="w-full bg-stone-50/50 px-4 py-4 text-[#6c3557] placeholder:text-stone-300 focus:outline-none focus:bg-white transition-all font-cinzel tracking-wide resize-none rounded-t-lg"
                     style={{ borderBottom: '1px solid #f1d6e8', fontSize: 'clamp(1rem, 2vw, 1.125rem)' }}
                     onFocus={(e) => (e.target.style.borderBottomColor = '#dd9ec8')}
@@ -1055,7 +1139,9 @@ function Invitation({ onClose }) {
                 </div>
                 <div className="pt-6 flex justify-center">
                   <button
+                    type="submit"
                     className="text-white rounded-full font-bold uppercase inline-flex items-center gap-4 transition-all duration-300 group/btn"
+                    disabled={wishLoading}
                     style={{
                       background: '#833f69',
                       padding: '1.25rem 3rem',
@@ -1066,12 +1152,65 @@ function Invitation({ onClose }) {
                     onMouseLeave={(e) => { e.currentTarget.style.background = '#833f69'; e.currentTarget.style.boxShadow = 'none' }}
                   >
                     <span className="w-1.5 h-1.5 bg-white rotate-45 group-hover/btn:scale-150 transition-transform" />
-                    Send Wishes
+                    {wishLoading ? 'Sending...' : 'Send Wishes'}
                     <span className="w-1.5 h-1.5 bg-white rotate-45 group-hover/btn:scale-150 transition-transform" />
+                    {wishLoading && (
+                      <span className="ml-1 w-3 h-3 border-2 border-white/80 border-t-transparent rounded-full animate-spin" />
+                    )}
                   </button>
                 </div>
               </form>
             </div>
+
+            <AnimatePresence>
+              {wishPopupOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-[70] flex items-center justify-center bg-black/30 backdrop-blur-sm px-4"
+                  onClick={() => setWishPopupOpen(false)}
+                >
+                  <motion.div
+                    initial={{ scale: 0.95, opacity: 0, y: 10 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    exit={{ scale: 0.98, opacity: 0, y: 6 }}
+                    transition={{ type: 'spring', stiffness: 140, damping: 16 }}
+                    className="bg-white text-center w-full max-w-md rounded-[2rem] border border-[#f1d6e8] shadow-[0_25px_60px_-20px_rgba(108,53,87,0.35)] relative"
+                    style={{ padding: '2.5rem 2rem' }}
+                    onClick={(e) => e.stopPropagation()}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-live="polite"
+                  >
+                    <div className="w-12 h-12 mx-auto rounded-full bg-[#f8eaf3] flex items-center justify-center mb-4 border border-[#f1d6e8]">
+                      <span className="block w-2 h-2 bg-[#833f69] rotate-45" />
+                    </div>
+                    <h3 className="font-playball text-[#6c3557] mb-3" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
+                      Thank You
+                    </h3>
+                    <p className="text-stone-500 mb-6 leading-relaxed font-light" style={{ fontSize: 'clamp(0.9rem, 2vw, 1.05rem)' }}>
+                      {wishName.trim() ? `Thank you, ${wishName.trim()}!` : 'Thank you!'} Your wishes have been sent.
+                    </p>
+                    <button
+                      type="button"
+                      className="text-white rounded-full font-bold uppercase inline-flex items-center gap-3 transition-all duration-300"
+                      style={{
+                        background: '#833f69',
+                        padding: '0.9rem 2.5rem',
+                        letterSpacing: '0.25em',
+                        fontSize: '10px',
+                      }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = '#6c3557'; e.currentTarget.style.boxShadow = '0 20px 25px -5px rgba(108,53,87,0.2)' }}
+                      onMouseLeave={(e) => { e.currentTarget.style.background = '#833f69'; e.currentTarget.style.boxShadow = 'none' }}
+                      onClick={() => setWishPopupOpen(false)}
+                    >
+                      Close
+                    </button>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Thank You */}
             <div className="mt-32 md:mt-48 space-y-6 flex flex-col items-center relative w-full" style={{ paddingBottom: '2rem' }}>
